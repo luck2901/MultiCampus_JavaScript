@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A01JavaScript</title>
+  <script type="text/javascript">
+    // 주석 - head에 기술한 스크립트 
+    // 이 파일에서 사용할 변수, 함수 등을 정의
+    var name = 'Adam';
+    var x = 10;
+    var y = 20;
+
+    // 재 사용할 명령들의 집합을 묶어놓은 형태 => 함수
+    function onAdd() {
+      var result = x + y;
+      console.log(result);
+    }
+
+    console.log(x);
+    // console.log(a);              // 선언되지 않은 변수를 참조하면 에러발생
+    console.log('Header 세팅 완료');
+  </script>
+</head>
+<body>
+  <div>
+    <h1>A01JavaScript</h1>
+
+    <p>
+      Iran said Saturday it is closing the Strait of Hormuz due to what it describes as Israel’s ceasefire violations in Lebanon and the United States’ failure to implement the first clause of the tentative agreement to end the war.
+    </p>
+
+    <script type="text/javascript">
+      // 같은 HTML 내부에서 정의된 자바스크립트 파일은 통합되어 실행된다
+      // body 내부에서 호출되는 자바스크립트는 보통 화면 표시 목적으로 사용
+      var z = x + y;
+
+      // window => 브라우저를 의미
+      // document => 컨텐츠가 표시되는 부분(BODY의 부모)
+      window.document.write('<p>10 + 20 = ' + z + '</p>');      // 이 방식은 사용 안함
+
+      // 아직 DOM 구조가 one을 읽기 전. 읽기 전에 참조해서 객체가 없음 => null.innerHTML 상태라 에러
+      // window.document.getElementById('one').innerHTML = '<p>10 + 20 = ' + z + '</p>';
+    </script>
+
+    <p>
+      The US-Iran agreement signed on June 17 had promised that commercial traffic in the Strait of Hormuz would “immediately start.” At least 12 vessels crossed the waterway on Friday, data from Marine Traffic showed, and 25 commercial ships crossed through the strait on Thursday — the most since April, according to marine intelligence firm AXSMarine.
+    </p>
+
+    <p id="one">
+      <h3>ONE</h3>
+    </p>
+
+    <script>
+      // type이 생략되면 type="text/javascript"가 생략된 것으로 취급
+      var a = 100;
+
+      // 기존의 값을 모두 변경
+      window.document.getElementById('one').innerHTML = '<p>10 + 20 = ' + (z + a) + '</p>';
+      window.document.getElementById('one').innerHTML = '<p>추가한 문자</p>';
+      onAdd();
+    </script>
+
+    <p id="two">
+      <h3>TWO</h3>
+    </p>
+
+    <p>
+      Tehran effectively closed the strait during the conflict, so its reopening is a key part of the memorandum of understanding (MOU) between the United States and Iran and the ongoing negotiations for further steps toward peace. Before the war, around 20% of global oil production flowed through the waterway.
+    </p>
+  </div>
+
+  <script>
+    // 문서가 다 읽히고 난 후의 위치. 따라서 DOM 조작을 할 목적으로 사용한다
+
+    // append는 뒤에 계속 추가
+    window.document.getElementById('two').append('<p>10 + 20 = ' + z + '</p>');
+    window.document.getElementById('two').append('<p>추가한 문자</p>');
+    onAdd();
+  </script>
+</body>
+</html>

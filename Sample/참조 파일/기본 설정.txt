@@ -1,0 +1,48 @@
+1. 강사
+  신성진
+  pxp13716@gmail.com
+
+2. 공유
+  https://naver.me/5eDWjuDh
+
+3. 참조 사이트
+  Node                https://nodejs.org/ko/
+  VSCode              https://code.visualstudio.com/
+
+  JavaScript          https://developer.mozilla.org/ko/docs/Web/JavaScript
+  TypeScript          https://www.typescriptlang.org/ko/
+
+  CDN                 https://cdnjs.com/                 
+                      https://www.jsdelivr.com/
+                      https://www.unpkg.com/
+
+
+4. VSCode 기본 설정. File - Preferences - Settings
+  1] Auto Save
+    => onFocusChange
+  2] Tab Size
+    => 2
+  3] Default Formatter ( 검색창에 formatter로 검색)
+    => TypeScript And JavaScript...
+  4] Format on Save 
+    => check
+  5] Compact Folders
+    => check 해제
+
+5. powershell에서 npm 명령 사용
+  c:\> Set-ExecutionPolicy RemoteSigned
+    [실행 정책 변경 => Yes]
+  c:\> Get-ExecutionPolicy
+    [RemoteSigned]
+
+6. VSCode Plugins
+  JavaScript (ES6) code snippets
+  Live Server
+
+  Material Icon Theme
+  GitHub Theme
+  Auto Rename Tag
+
+  Korean Language Pack for Visual Studio Code
+    => ctrl + shift + p에서 language로 검색 
+    => 표시 언어 구성(Confiure Display Language) 선택

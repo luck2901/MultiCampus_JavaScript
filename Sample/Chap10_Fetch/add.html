@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>View</title>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+  </head>
+  <body>
+    <div class="m-3">
+      <h3>게시물 추가</h3>
+
+      <form class="mb-3">
+        <div class="mb-3">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" id="name" class="form-control" name="name" /> 
+        </div>
+        <div class="mb-3">
+          <label for="tel" class="form-label">Tel</label>
+          <input type="text" id="tel" class="form-control" name="tel" /> 
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">Address</label>
+          <input type="text" id="address" class="form-control" name="address" />
+        </div>
+        <div>
+          <button class="btn btn-primary" type="button" id="list">LIST</button>
+          <button class="btn btn-danger" type="submit" id="send">SEND</button>
+        </div>
+      </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3/dist/sweetalert2.all.min.js"></script>
+    <script type="text/javascript">
+      const baseURL = 'http://localhost:8000';
+    
+      const name = document.querySelector('input[name="name"]');
+      const tel = document.querySelector('input[name="tel"]');
+      const address = document.querySelector('input[name="address"]');
+
+      const form = document.querySelector('form');
+      const send = document.querySelector('#send');
+
+      const goList = () => location.assign('list.html');
+      document.querySelector('#list').addEventListener('click', goList);
+    
+      const fetchJson = async (url, options) => {
+        const resp = await fetch(url, options);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const text = await resp.text();          // 204 대비
+        return text ? JSON.parse(text) : null;
+      };
+
+      const sendData = async (evt) => {
+
+      }
+      
+      form.addEventListener('submit', sendData);
+    </script>
+    
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <title>A07 preventDefault</title>
+  </head>
+  <body>
+    <div class="m-3">
+      <h2>A07 preventDefault</h2>
+
+      <!-- method="GET" action="XX.jsp"가 없으면 현재 페이지에 GET 방식으로 전달 후 리로드된다 -->
+      <form class="mb-3">
+        Name: <input type="text" name="name" class="form-control" /> <br />
+        Address: <input type="text" name="address" class="form-control" /> <br />
+        Age: <input type="text" name="age" class="form-control" /> <br />
+        <button type="submit">SEND</button>
+      </form>
+
+      <div>
+        <a href="http://www.google.com">GOOGLE</a><br />
+        <a href="">CLICK</a>
+        <a href="">CLICK</a>
+      </div>
+    </div>
+
+    <script type="text/javascript">
+      /*
+        cancelable: preventDefault로 취소 가능 여부.
+        focus, blur, load, unload, error, abort, dblclick, mouseenter, mouseleave는 cancelable: false로 취소할 수 없다
+
+        일부 DOM 요소는 브라우저가 파싱 시, 자바스크립트 코드를 추가해 준다
+      */
+      (function () {
+        
+      })();
+    </script>
+  </body>
+</html>

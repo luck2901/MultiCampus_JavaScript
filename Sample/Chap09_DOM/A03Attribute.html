@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+    <title>A03 Attribute</title>
+  </head>
+  <body>
+    <div class="m-3">
+      <h2>A03Attribute</h2>
+
+      <div class="mb-3">
+        <a href="http://www.google.com">GOOGLE</a>
+      </div>
+
+      <form class="mb-3">
+        <div class="mb-2">
+          Name: <input type="text" class="form-control" name="name" /><br />
+          Age: <input type="text" class="form-control" name="age" /><br />
+          Password: <input type="password" class="form-control" name="password" />
+        </div>
+
+        <button type="submit">SEND</button>
+      </form>
+
+      <div id="result"></div>
+    </div>
+
+    <script type="text/javascript">
+      const google = document.querySelector('a[href="http://www.google.com"]');
+      const nameElem = document.querySelector('input[name="name"]');
+
+      // 속성 참조
+      console.dir(google);
+      console.log(nameElem);
+
+      // "요소명.속성명 = 값" 형태는 이미 생성된 DOM 속성을 참조해서 값을 꺼내거나 대입한다
+      // nameElem.value = google.href;
+      // getAttribute, setAttribute, hasAttribute은 HTML에 기술된 속성을 참조 또는 추가, 검색 등의 작업을 한다
+      
+    </script>
+  </body>
+</html>

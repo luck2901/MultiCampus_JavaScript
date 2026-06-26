@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A04Library</title>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.js"></script>
+  <script type="text/javascript" src="./src/header.js"></script>
+</head>
+<body>
+  <div>
+    <h1>A04Library</h1>
+
+    <p>
+      Iran said Saturday it is closing the Strait of Hormuz due to what it describes as Israel’s ceasefire violations in Lebanon and the United States’ failure to implement the first clause of the tentative agreement to end the war.
+    </p>
+
+    <script type="text/javascript" src="./src/one.js">
+      // src가 포함된 script는 내부에 명령을 기술해도 내부 명령은 무시된다 (즉 실행 안됨)
+      // window.alert('Hello World!!');      // 이 명령이 무시됨
+    </script>
+
+    <script type="text/javascript">
+      // src와 별도의 자바스크립트 파일을 생성해서 실행해야 한다 (여기에는 src가 없음)
+      window.alert('Hello World!!');
+    </script>
+
+    <p>
+      The US-Iran agreement signed on June 17 had promised that commercial traffic in the Strait of Hormuz would “immediately start.” At least 12 vessels crossed the waterway on Friday, data from Marine Traffic showed, and 25 commercial ships crossed through the strait on Thursday — the most since April, according to marine intelligence firm AXSMarine.
+    </p>
+
+    <p id="one">
+      <h3>ONE</h3>
+    </p>
+
+    <script src="./src/two.js"></script>
+
+    <p id="two">
+      <h3>TWO</h3>
+    </p>
+
+    <p>
+      Tehran effectively closed the strait during the conflict, so its reopening is a key part of the memorandum of understanding (MOU) between the United States and Iran and the ongoing negotiations for further steps toward peace. Before the war, around 20% of global oil production flowed through the waterway.
+    </p>
+
+    <p id="three"></p>
+  </div>
+
+  <script src="./src/footer.js"></script>
+  <script>
+    // document.getElementById('three').innerHTML = '<p>10 + 20 = ' + z + '</p>';   // 정삭 작동함
+
+    // jQuer 방식으로 변경
+    $('#three').html('<p>10 + 20 = ' + z + '</p>')
+  </script>
+</body>
+</html>

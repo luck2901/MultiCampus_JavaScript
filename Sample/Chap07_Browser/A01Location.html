@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <title>A01 Location / History</title>
+</head>
+<body>
+  <div class="m-3">
+    <h1>Location</h1>
+
+    <div>
+      host: <span id="host" title="호스트" onclick="alert('Hello World')">ADAM</span><br />
+      hostname: <span id="hostname"></span><br />
+      href: <span id="href"></span><br />
+      pahtname: <span id="pahtname"></span><br />
+      search: <span id="search"></span><br />
+      hash: <span id="hash"></span><br />
+      port: <span id="port"></span><br />
+      protocol: <span id="protocol"></span><br />
+    </div>
+    <br />
+
+    <div>
+      <button id="btn01" onclick="alert('Good Evening!!')">alert</button>
+      <button id="btn02">confirm</button>
+    </div>
+
+    <div>
+      <button onclick="location.href='http://www.daum.net'">daum</button>
+      <!-- 실행할 스크립트가 여러줄인 경우는 함수로 묶는다 -->
+      <button onclick="goNaver()">naver</button>
+
+      <button onclick="location.assign('http://google.com')">assign</button>
+      <button onclick="goMsn()">Replace</button>
+      <button onclick="location.reload()">Reload</button>
+
+      <button onclick="setSearch()">search</button>
+
+      <button onclick="goURL('http://daum.net')">DAUM</button>
+      <button onclick="goURL('http://naver.com')">NAVER</button>
+      <br />
+
+      <button onclick="history.back()">back</button>
+      <button onclick="history.forward()">forward</button>
+      <button onclick="history.go(-2)">go(-2)</button>
+      <button onclick="history.go(2)">go(2)</button>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    // console.log(window.location);       // 브라우저의 주소줄에 관련된 정보
+    // console.log(location.host);        // 127.0.0.1:5500
+
+    console.log(window.history);          // 브라우저의 뒤로가기(<-), 앞으로 가기(->)
+
+
+    // http://127.0.0.1:5500/Chap07_Browser/A01Location.html?name=adam&age=20&add=서울#TOP
+    const host = location.host;
+    document.getElementById('host').textContent = host;
+    document.getElementById('hostname').innerText = `<b>${location.hostname}<b>`;
+    document.getElementById('href').innerHTML = `<b>${location.href}<b>`;
+    document.getElementById('pahtname').innerHTML = `<b>${location.pahtname}<b>`;
+    document.getElementById('search').innerHTML = `<b>${decodeURIComponent(location.search)}<b>`;
+    document.getElementById('hash').innerHTML = `<b>${decodeURIComponent(location.hash)}<b>`;
+    document.getElementById('port').innerHTML = `<b>${location.port}<b>`;
+    document.getElementById('protocol').innerHTML = `<b>${location.protocol}<b>`;
+
+    // location.href = 'http://daum.net';       // 주석 해제하면 바로 이동
+
+
+    // button
+    const btn02 = document.getElementById('btn02');
+    // console.dir(btn02);
+    // Event가 발생하면 실행할 명령들을 함수로 묶는다. 이 함수를 "이벤트 핸들러"라 한다
+    btn02.onclick = function() {
+      alert('버튼 02이 클릭됨');
+    }
+
+    const goNaver = function() {
+      console.log('Naver로 이동합니다....');
+      location.href = 'http://naver.com';
+    }
+    const goMsn = () => {
+      // location.assign('http://msn.com');
+
+      // history에 남기지 않고 이동. 즉 브라우저의 뒤로가기 버튼이 비활성화 된다
+      location.replace('http://msn.com');
+    }
+    const setSearch = () => {
+      location.search = 'name=adam&age=20&add=서울';
+      location.hash = 'BTM'
+      console.log(location);
+    }
+
+    const goURL = (url) => {
+      location.assign(url);
+    }
+
+
+    /*
+    const hostname = location.hostname;
+    console.log(hostname);
+
+    const href = location.href;
+    const pahtname = location.pathname;
+    const search = location.search;
+    const hash = location.hash;
+    const port = location.port;
+    const protocol = location.protocol;
+    */
+
+    /*
+    const hostElem = document.getElementById('host');
+    console.log(hostElem);
+    console.dir(hostElem);
+
+    console.log(hostElem.innerHTML);
+    console.log(hostElem.textContent, hostElem.innerText);
+
+    // hostElem.textContent = '<b>Good Morning<b>';
+    hostElem.innerHTML = '<b>Good Morning<b>';
+    hostElem.title = 'Good Morning';
+    */
+  </script>
+</body>
+</html>
