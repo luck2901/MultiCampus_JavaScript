@@ -34,7 +34,51 @@
         일부 DOM 요소는 브라우저가 파싱 시, 자바스크립트 코드를 추가해 준다
       */
       (function () {
-        
+        document.querySelector('a[href="http://www.google.com"]').addEventListener('click', function(evt){
+          evt.preventDefault();     // 이벤트가 발생하는 요소의 빌드시 추가된 이벤트를 실행하지 않도록 처리
+
+          const check = window.confirm('정말로 이동하시겠습니까');
+          if(check) location.assign(evt.target.href);
+        })
+
+        document.querySelector('button[type="submit"]').addEventListener('click', function(evt){
+          evt.preventDefault();
+
+          const name = document.querySelector('input[name="name"]');
+          const address = document.querySelector('input[name="address"]');
+          const age = document.querySelector('input[name="age"]');
+
+          // 전송할 값
+          const data = { };
+
+          if(name.value.trim() === '') {
+            alert('이름은 필수 입력사항입니다');
+            name.focus();
+            return;         // 강제 종료 (함수를 벗어남)
+          } else {
+            data.name = name.value.trim();
+          }
+
+          if(address.value.trim() === '') {
+            alert('주소은 필수 입력사항입니다');
+            address.focus();
+            return;
+          } else {
+            data.address = address.value.trim();
+          }
+
+          const value = age.value.trim();
+          if(value === '' || Number.isNaN(value)) {
+            alert('나이는 숫자로 입력되어야 합니다');
+            age.focus();
+            return;
+          } else {
+            data.age = Number(age.value.trim());
+          }
+
+          console.log(data);
+          
+        })
       })();
     </script>
   </body>

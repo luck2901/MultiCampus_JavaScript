@@ -6,22 +6,125 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
     <title>A01 Event</title>
-    <script type="text/javascript"></script>
+    <script type="text/javascript">
+      // console.log(window);
+      window.onload = function() {
+        console.log('문서를 성공적으로 모두 읽은 후에 자동으로 실행되는 메서드');
+
+        // const btn01 =document.getElementById('btn01');
+        // console.log(btn01);
+      }
+      window.onerror = function() {
+        // console.error('문서를 읽어오는 중 에러가 발생한 경우 자동으로 실행되는 메서드');
+      }
+    </script>
   </head>
   <body>
     <div class="m-3">
       <h2>A10 Event</h2>
 
       <div>
-        <button>INLINE 01</button>
-        <button>INLINE 02</button>
-        <button name="btn">INLINE 03</button>
+        <button onclick="alert('Hello World')">INLINE 01</button>
+        <button onclick="inlineEvent2()">INLINE 02</button>
+
+        <!-- 이벤트 핸들러에 이벤트 객체를 전달하는 경우 인라인 이벤트는 키워드 event를 이용한다 -->
+        <button name="btn" onclick="inlineEvent3(event)">INLINE 03</button>
+        <button name="btn" onclick="inlineEvent4(event, 'green')">INLINE 04</button>
 
         <button id="btn01">BTN 01</button>
         <button id="btn02">BTN 02</button>
         <button id="btn03">BTN 03</button>
         <button id="btn04">BTN 04</button>
+        <button id="btn05">BTN 05</button>
+        <button id="btn06">BTN 06</button>
       </div>
     </div>
+
+    <!-- window.onload 대신 문서가 모두 로드된 후에 요소를 제어하는 스크립트를 기술 -->
+    <script>
+      const inlineEvent2 = function() {
+        console.log('Inline Event 02');
+        alert('Good Morning!!')
+      }
+
+      // 이벤트를 발생시킨 요소를 참조 => 보통 매개변수 event를 받아 처리한다
+      const inlineEvent3 = function(evt) {
+        alert('Good Afternoon!!');
+        // console.log(evt);
+        // console.log(evt.target);
+
+        evt.target.style.backgroundColor = 'orange';
+        evt.target.style.color = 'gray';
+        evt.target.style.fontWeight = 'bold';
+
+        /*
+        const btn = document.querySelector('[name="btn"]');
+        // console.dir(btn);
+        btn.style.backgroundColor = 'orange';
+        btn.style.color = 'gray';
+        btn.style.fontWeight = 'bold';
+        */
+      }
+
+      // 변수의 값을 초기화 안함 => undefined
+      // 요소를 참조할때 그 요소가 존재하지 않으면 null 반환
+      const inlineEvent4 = function( evt= {}, color = 'orange') {
+        if(evt.target) {
+          // evt.target?.style.backgroundColor = color; => null = color
+          evt.target.style.backgroundColor = color;
+        }
+      }
+
+
+      // HTML5 addEventListener
+      // Vue => inline 방식과 addEventListener 방식 이벤트를 모두 지원
+      // React => addEventListener 방식만 지원
+      // document.getElementById('btn01')
+      // document.querySelector('#btn01').addEventListener('on을 생략한 이벤트명', 이벤트 핸들러)
+
+      // 사용하던 안하던 무조건 이벤트의 참조값 1개만을 이벤트 핸들러에 전달한다.
+      document.querySelector('#btn01').addEventListener('click', function(evt, x) {
+        // console.log(evt, x);
+        alert('이벤트 핸들러');
+      });
+
+      // evt.target 사용 => 이벤트 핸들러에서 event 참조값을 받아야 한다 => 여기서는 evt로 받음
+      document.querySelector('#btn02').addEventListener('click', function(evt) {
+        // alert('이벤트 핸들러');
+        evt.target.style.backgroundColor = 'orange';
+      });
+
+      // 이벤트 핸들러를 분리된 경우 매개변수가 없거나 event 객체 1개만 있다면 이벤트 핸들러명만 호출=> () 생략
+      const btn03Event = function() {
+        alert('이벤트 핸들러 03');
+      }
+      // <button onClick={ btn03Event }>Click</button>
+      document.querySelector('#btn03').addEventListener('click', btn03Event);
+
+      const btn04Event = function(evt) {
+        evt.target.style.backgroundColor = 'orange';
+      }
+      // <button onClick={ btn03Event }>Click</button>
+      document.querySelector('#btn04').addEventListener('click', btn04Event);
+
+
+      // addEventListener 방식에서는 이벤트 핸들러에 이벤트 이외의 값을 할당할 수 없다. 
+      // 이경우 이벤트 핸들러 분리 => addEventListener에는 이벤트핸들러 기술 
+      // => 그 이벤트 핸들러가 실행할 함수를 호출하면서 매개변수 전달
+      const btn05Event = function(color) {
+        // color => event를 받는 매개변수
+        console.log(color);
+        document.querySelector('#btn05').style.backgroundColor = color;
+      }
+      // <button onClick={ (evt) => btn05Event('green') }>Click</button>
+      document.querySelector('#btn05').addEventListener('click', (evt) => btn05Event('green'));
+
+      // event와 color를 같이 전달
+      const btn06Event = function(evt, color) {
+        evt.target.style.backgroundColor = color;
+      }
+      // <button onClick={ (evt) => btn05Event(evt, 'red') }>Click</button>
+      document.querySelector('#btn06').addEventListener('click', (evt) => btn06Event(evt, 'red'));
+    </script>
   </body>
 </html>

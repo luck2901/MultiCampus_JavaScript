@@ -14,9 +14,55 @@
   </body>
 
   <script type="text/javascript">
+    // 중첩이벤트, 이벤트 삭제
     (function () {
       let boxX, boxY;
       
+      // 요소 생성
+      const box = document.createElement('div');      // <div></div>
+      box.append('JavaScript');             // <div>JavaScript</div>
+      document.body.append(box);
+
+      box.style.position = 'fixed';
+      box.style.padding = '10px';
+      box.style.backgroundColor = 'lightgray';
+      box.style.left = '100px';
+      box.style.top = '100px';
+      box.style.fontWeight = 'bold';
+      box.style.border = '2px solid gray';
+      box.style.cursor = 'pointer';
+
+      const moveEvent = function(evt) {
+        // console.log(evt.target);
+        box.style.left = (evt.pageX - boxX) + 'px'
+        box.style.top = (evt.pageY - boxY) + 'px'
+      }
+
+      box.addEventListener('mousedown', function(evt) {
+        // console.log(evt.target);
+        // box 좌측 상단에서 마우스 위치까지의 좌표를 확보
+        boxX = evt.offsetX;
+        boxY = evt.offsetY;
+
+        // 상위 이벤트가 발생해야 이 하위 이벤트가 발생된다
+        // 이벤트 중첩 => document
+        document.addEventListener('mousemove', moveEvent);
+      });
+
+      box.addEventListener('mouseup', function(evt) {
+        // 이벤트 삭제 => removeEventListener
+        // 삭제할 이벤트의 이벤트명과 이벤트핸들러의 주소값이 동일해야 삭제된다
+        // 이벤트 핸들러를 분리해서 변수에 대입 => 변수는 함수의 위치
+
+        document.removeEventListener('mousemove', moveEvent);
+        /*
+        document.removeEventListener('mousemove', function(evt) {
+          // console.log(evt.target);
+          box.style.left = (evt.pageX - boxX) + 'px'
+          box.style.top = (evt.pageY - boxY) + 'px'
+        })
+        */
+      })
     })();
   </script>
 </html>

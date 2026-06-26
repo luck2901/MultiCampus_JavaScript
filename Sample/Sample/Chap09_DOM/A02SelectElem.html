@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css"/>
+    <title>A02 Select Element</title>
+  </head>
+  <body>
+    <div class="m-3">
+      <h2>A02 Select Element</h2>
+  
+      <div id="title" class="clz mb-3">Event의 함수는 익명 함수</div>
+  
+      <div class="mb-3">
+        <input type="text" class="form-control" name="address" />
+        <input type="text" class="form-control" name="age" />
+      </div>
+  
+      <ul class="mb-3 fruit">
+        <li name="address">List 01</li>
+        <li>List 02</li>
+        <li>List 03</li>
+      </ul>
+  
+      <div class="mb-3">
+        <button id="btn" class="clz" name="address">Click</button>
+        <button id="btn" class="clz">Click</button>
+      </div>
+  
+      <div id="app">
+        <h5>querySelector</h5>
+        <ol>
+          <li>CSS 선택자에 매칭되는 요소가 여러개인 경우 첫번째 요소 1개만 반환</li>
+          <li>CSS 선택자에 매칭되는 요소가 없는 경우 null 반환</li>
+          <li>CSS 선택자가 문법에 맞지 않으면 DOMException 발생</li>
+        </ol>
+  
+        <h5>querySelectorAll</h5>
+        <ol>
+          <li>CSS 선택자에 매칭되는 요소를 NodeList(유사배열, 이터레이터) 객체로 반환</li>
+          <li>CSS 선택자에 매칭되는 요소가 없는 경우 빈 NodeList 반환</li>
+          <li>CSS 선택자가 문법에 맞지 않으면 DOMException 발생</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- type이 생략되면 text/javascript이 생략된 것으로 취급한다 -->
+    <script>
+
+    </script>
+  </body>
+</html>

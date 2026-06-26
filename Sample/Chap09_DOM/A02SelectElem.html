@@ -48,6 +48,41 @@
 
     <!-- type이 생략되면 text/javascript이 생략된 것으로 취급한다 -->
     <script>
+      // ID로 찾기 => 처음 매칭되는 요소 1개만 접근 가능(두번째 id는 찾을 수 없음)
+      const btnID = document.getElementById('btn');
+      console.log(btnID);
+
+      // Class 이름으로 찾기 => 항상 결과가 유사배열이다
+      const clz = document.getElementsByClassName('clz');
+      console.log(clz);
+      console.log(clz[1].textContent);
+
+      // tag로 찾기 => 항상 결과가 유사배열이다
+      const tags = document.getElementsByTagName('button');
+      console.log(tags);
+      console.log(tags[1].textContent);
+
+      // name 속성으로 찾기 => 항상 결과가 유사배열이다
+      const names = document.getElementsByName('address')
+      console.log(names);
+      console.log(names[1].textContent);
+      console.log('');
+
+      // ID 최초 1개
+      const one = document.querySelector('#btn');
+      console.log(one);
+
+      // ID 모두 검출
+      const oneAll = document.querySelectorAll('#btn');
+      console.log(oneAll);
+
+      // Class 1개만
+      const clzOne = document.querySelector('.clz');
+      console.log(clzOne);
+
+      // 전체
+      const clzAll = document.querySelectorAll('.clz');
+      console.log(clzAll);
 
     </script>
   </body>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <title>Screen</title>
+</head>
+<body>
+  <div class="m-3">
+		<h1>Screen</h1>
+
+		<div>
+			사용할 수 있는 화면의 높이: <span id="availHeight"></span><br>
+			사용할 수 있는 화면의 너비: <span id="availWidth"></span><br>
+			화면의 색상 심도: <span id="colorDepth"></span><br>
+			화면의 비트 심도: <span id="pixelDepth"></span><br>
+			화면 높이: <span id="height"></span><br>
+			화면 너비: <span id="width"></span><br>
+		</div>
+		<br>
+
+	</div>
+
+	<script type="text/javascript">
+		const availHeight = window.screen.availHeight
+		const availWidth = screen.availWidth
+		const colorDepth = screen.colorDepth;
+		const pixelDepth = screen.pixelDepth;
+		const height = screen.height;
+		const width = screen.width;
+
+		document.getElementById('availHeight').innerHTML = availHeight;
+		document.getElementById('availWidth').innerHTML = availWidth;
+		document.getElementById('colorDepth').innerHTML = colorDepth;
+		document.getElementById('pixelDepth').innerHTML = pixelDepth;
+		document.getElementById('height').innerHTML = height;
+		document.getElementById('width').innerHTML = width;
+	</script>
+</body>
+</html>

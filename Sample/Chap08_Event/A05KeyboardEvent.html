@@ -12,7 +12,7 @@
       <h2>A06 KeyBoard Event</h2>
 
       <div class="mb-3">
-        <input type="text" name="name" class="form-control" />
+        <input type="text" name="name" class="form-control" value="ABC" />
         <button>CLICK</button>
       </div>
       
@@ -23,8 +23,44 @@
   <script type="text/javascript">
     (function () {
       // querySelector => CSS의 Selector 지정 방식을 그대로 사용한다
+
       // querySelector => 최초 매칭된 요소 1개만 참조
       // querySelectorAll => 매칭된 모든 요소를 유사배열로 전달한다
+
+      // input의 form 요소는 keydown, keypress, keyup 3개의 이벤트가 추가되어 있음
+      document.querySelector('input[name="name"]').addEventListener('keyup', function(evt){
+        const key = evt.key;
+        const code = evt.code;
+        const keyCode = evt.keyCode;
+
+        console.log(`Key: ${key}, Code: ${code}, keyCode: ${keyCode}`);
+        console.log(`Shift: ${evt.shiftKey}, Alt: ${evt.altKey}, Ctrl: ${evt.ctrlKey}, Meta: ${evt.metaKey}`);
+
+        // ESC
+        if(evt.keyCode === 27) evt.target.value = '';
+        // Enter
+        if(evt.keyCode === 13) document.querySelector('#result').textContent = evt.target.value;
+        // Home를 누를때 shift키도 같이 눌러야 한다 shift + home
+        if(evt.keyCode === 36 && evt.shiftKey) {
+          location.assign('http://www.google.com')
+        }
+
+        // console.dir(evt.target.value);       // 사용자가 입력한 값
+
+        // 입력할때마다 바로 result를 변경
+        // document.querySelector('#result').textContent = evt.target.value;
+      });
+
+      const clickEvent = function(evt) {
+        const inputElem = document.querySelector('input[name="name"]');
+        if(inputElem.value.trim() !== '') {
+          document.querySelector('#result').textContent = inputElem.value.trim();
+        } else {
+          alert('값을 입력해 주세요')
+        }
+      }
+
+      document.querySelector('button').addEventListener('click', clickEvent)
     })();
   </script>
 </html>

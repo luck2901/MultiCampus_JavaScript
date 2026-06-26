@@ -20,8 +20,23 @@
 
     <script>
       function clickEvent(evt) {
-        console.log(this);
+        console.log(this);          // window
+        console.log(evt.target);    // button
       };
+
+      const btn01Event = function(evt) {
+        console.log(this);          // button
+        console.log(evt.target);    // button
+      };
+      document.getElementById('btn01').addEventListener('click', btn01Event);
+
+      const btn02Event = function(evt, color) {
+        console.log(this);          // window
+        console.log(evt.target);    // button
+      };
+      document.getElementById('btn02').addEventListener('click', function(evt) {
+        btn02Event(evt, 'orange')
+      })
     </script>
   </body>
 </html>

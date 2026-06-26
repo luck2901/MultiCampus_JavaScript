@@ -29,8 +29,11 @@ const { display } = nolbu;
 // console.log(display);
 // console.log(window);
 console.log(globalThis);        // ES2015? => 실행 환경의 최상위 객체
-display();
+display();                      // this => window
+display.call(nolbu);            // 함수 내부의 this를 nolbu로 변경해서 실행해라
 console.log('');
+
+
 
 // 2. 중첩 함수 내부에서 this는 무조건 window(globalThis)
 console.log('---------- 함수 내부의 this -----------');
@@ -114,7 +117,7 @@ const twoObj = {
 
     // 함수명.call(this로 참조할 객체, 매개변수, ....)
     // inner를 실행할때 함수 내부의 this를 모두 twoObj로 치환해서 실행, 매개변수값은 4 전달
-    inner.call(twoObj, 4);        // 4
+    inner.call(this, 4);          // 4 => 이 위치에서 this는 twoObj
 
     // 함수명.apply(this로 참조할 객체, [매개변수, ....])
     // inner를 실행할때 함수 내부의 this를 모두 twoObj로 치환해서 실행, 매개변수값은 5 전달

@@ -33,6 +33,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="text/javascript">
+      const search = document.location.search.split('=');   // ['?no', '99']
+      // console.log(search);
+
       const baseURL = 'http://localhost:8000';
     
       const name = document.querySelector('input[name="name"]');
@@ -40,15 +43,40 @@
       const address = document.querySelector('input[name="address"]');
 
       const getContact = async () => {
-        
+        fetch(`${baseURL}/contacts/${search[1]}`)
+          .then((resp) =>  resp.json())
+          .then((data) => {
+            // console.log(data);
+            name.value = data.name;
+            tel.value = data.tel;
+            address.value = data.address;
+          })
+          .catch((err) => {
+            console.error(err);
+            alert(err.message)
+          })
       }
 
       const deleteContact = async (evt) => {
-        
+        // fetch(url, { options })
+        fetch(`${baseURL}/contacts/${search[1]}`, {
+          method: 'delete'
+        })
+        .then((resp) => resp.json())
+        .then((data) => {
+          // console.log(data);
+          if(data.status === 'success') location.assign('./list.html')
+          else if(data.status === 'fail') location.assign('./add.html')
+        })
+        .catch((err) => {
+          console.error(err);
+        })
       };
 
       document.querySelector('#delete').addEventListener('click', deleteContact);
-
+      document.querySelector('#list').addEventListener('click', function(evt) {
+        location.assign('./list.html')
+      })
       getContact();
     </script>
     

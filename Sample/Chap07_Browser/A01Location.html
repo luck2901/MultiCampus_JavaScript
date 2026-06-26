@@ -62,6 +62,7 @@
     document.getElementById('host').textContent = host;
     document.getElementById('hostname').innerText = `<b>${location.hostname}<b>`;
     document.getElementById('href').innerHTML = `<b>${location.href}<b>`;
+
     document.getElementById('pahtname').innerHTML = `<b>${location.pahtname}<b>`;
     document.getElementById('search').innerHTML = `<b>${decodeURIComponent(location.search)}<b>`;
     document.getElementById('hash').innerHTML = `<b>${decodeURIComponent(location.hash)}<b>`;
@@ -74,6 +75,7 @@
     // button
     const btn02 = document.getElementById('btn02');
     // console.dir(btn02);
+    
     // Event가 발생하면 실행할 명령들을 함수로 묶는다. 이 함수를 "이벤트 핸들러"라 한다
     btn02.onclick = function() {
       alert('버튼 02이 클릭됨');

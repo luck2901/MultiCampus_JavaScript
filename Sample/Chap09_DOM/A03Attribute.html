@@ -37,8 +37,20 @@
       console.log(nameElem);
 
       // "요소명.속성명 = 값" 형태는 이미 생성된 DOM 속성을 참조해서 값을 꺼내거나 대입한다
+      google.title = '내부 DOM 속성으로 값 할당';        // HTML 태그에도 속성을 추가한다
+
       // nameElem.value = google.href;
       // getAttribute, setAttribute, hasAttribute은 HTML에 기술된 속성을 참조 또는 추가, 검색 등의 작업을 한다
+      console.log(google.title);                      // 빌드된 속성 DOM 속성에서 찾는다 (항상존재)
+      console.log(google.getAttribute('title'));      // 기술된 HTML에서 속성을 찾는다 (없을수 있음)
+
+      if(!google.hasAttribute('id')) {
+        google.setAttribute('id', 'google');          // HTML 추가 => DOM 속성 추가 => 화면 출력
+      }
+
+      // form에 input의 value 속성은 DOM 속성으로 추가해도 HTML에 추가가 안된다
+      // nameElem.value = google.title;               // HTML에 없음
+      nameElem.setAttribute('value', google.title);   // HTML에 추가됨 => DOM => 화면 출력
       
     </script>
   </body>

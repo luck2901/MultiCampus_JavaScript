@@ -11,12 +11,13 @@
     <div class="m-3">
       <h2>A04 즉시 실행 함수의 이용</h2>
 
-      <button id="btn01">BTN01</button>
+      <button id="btn01" onclick="alert('Good Morning!!!')">BTN01</button>
       <button id="btn02">BTN02</button>
 
       <button id="btn03">BTN03</button>
       <button id="btn04">BTN04</button>
     </div>
+
 
     <script type="text/javascript">
       /*
@@ -27,6 +28,30 @@
         console.log('내가 만든 경고');
       };
       */
+     /*
+      const alert = function(str) {
+        console.log(str);
+      }
+
+      const btn03Event = function(evt) {
+        evt.target.style.backgroundColor = 'orange'
+      }
+      */
+      (function() {
+        const alert = function(str) {
+          console.log(str);
+        }
+        document.getElementById('btn02').addEventListener('click', function(evt) {
+          // alert('Hello World!!!!');    // 내부 alert 함수 참조
+          window.alert('Hello World');    // window의 alert 참조
+        })
+
+        const btn03Event = function(evt) {
+          evt.target.style.backgroundColor = 'orange'
+        }
+        document.getElementById('btn03').addEventListener('click', btn03Event)
+      })();
+
     </script>
   </body>
 </html>

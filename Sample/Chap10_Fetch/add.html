@@ -45,15 +45,25 @@
       const goList = () => location.assign('list.html');
       document.querySelector('#list').addEventListener('click', goList);
     
-      const fetchJson = async (url, options) => {
-        const resp = await fetch(url, options);
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const text = await resp.text();          // 204 대비
-        return text ? JSON.parse(text) : null;
-      };
-
       const sendData = async (evt) => {
+        // form에 원래 있던 자바스크립트 취소(리로드 등..)
+        evt.preventDefault();
 
+        fetch(`${baseURL}/contacts`, {
+          method: 'post', 
+          // 서버에 전송할 값 => 직렬화 작업( JSON.stringify )
+          body: JSON.stringify({ name: name.value, tel: tel.value, address: address.value }),
+          headers: { 'Content-Type': 'application/json' }
+        })
+        .then((resp) => resp.json())
+        .then((data) => {
+          // console.log(data);
+          if(data.status === 'success') location.assign('./list.html')
+          else if(data.status === 'fail') location.reload()
+        })
+        .catch((err) => {
+          console.error(err);
+        })
       }
       
       form.addEventListener('submit', sendData);

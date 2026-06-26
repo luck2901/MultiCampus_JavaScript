@@ -34,7 +34,48 @@
 
     <script type="text/javascript">
       (function () {
-        
+        const btn01 = document.querySelector('button');
+        const btn02 = btn01.nextElementSibling;
+        const btn03 = btn02.nextElementSibling;
+
+        const btn01Event = function(evt) {
+          const movies = document.querySelector('#movies');
+          const firstElem = movies.firstElementChild
+          if(firstElem && firstElem.nextElementSibling) {
+            alert(firstElem.nextElementSibling.textContent)
+          }
+
+          // alert(movies.children[1].textContent)
+        }
+        const btn02Event = function(evt) {
+          const purchases = document.querySelector('#purchases');
+
+          const li = document.createElement('li');
+          li.append('우유');
+
+          // purchases.append(li);        // 맨 뒤에 추가됨
+          purchases.insertBefore(li, purchases.children[1]);    // 위치 지정 추가
+        }
+        const btn03Event = function(evt) {
+          const list = document.querySelectorAll('.list');
+
+          /*
+          for(let i = 0; i <list.length; i++) {
+            const elem = list[i];
+            const firstElem = elem.firstElementChild;
+            if(firstElem) firstElem.remove();
+          }
+          */
+          const listArr = Array.from(list);
+          listArr.forEach(elem => {
+            const firstElem = elem.firstElementChild;
+            if(firstElem) firstElem.remove();
+          })
+        }
+
+        btn01.addEventListener('click', btn01Event);
+        btn02.addEventListener('click', btn02Event);
+        btn03.addEventListener('click', btn03Event);
       })();
     </script>
   </body>

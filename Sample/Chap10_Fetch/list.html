@@ -20,10 +20,13 @@
             <th>Img</th>
           </tr>
         </thead>
-        <tbody id="tbody"></tbody>
+        <tbody id="tbody">
+
+        </tbody>
       </table>
 
-      <button class="btn btn-primary" id="addBtn">ADD</button>
+      <button class="btn btn-primary" id="addBtn" 
+        onclick="location.assign('./add.html')">ADD</button>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -31,7 +34,71 @@
       // const baseURL = 'https://sample.bmaster.kro.kr';
       const baseURL = 'http://localhost:8000';
       const tbody = document.querySelector('#tbody');
+
+      const renderContact  = (data) => {
+        tbody.textContent = '';           // 새로운 목록을 표시하기위해 초기화
+        const frag = document.createDocumentFragment();   // 메모리상에 요소를 하나 생성
+
+        for(const c of data.contacts) {
+          const tr = document.createElement('tr');
+
+          // NO
+          const tdNo = document.createElement('td');
+          tdNo.textContent = c.no;
+          tr.append(tdNo)
+
+          // Name
+          const tdName = document.createElement('td');
+          const a = document.createElement('a');
+          a.textContent = c.name;   // <a> name </a>
+          a.href = `./view.html?no=${c.no}`;
+          tdName.append(a)          // <td><a>name</a></td>
+          tr.append(tdName)
+
+          // Tel
+          const tdTel = document.createElement('td');
+          tdTel.textContent = c.tel;
+          tr.append(tdTel);
+
+          // Address
+          const tdAdd = document.createElement('td');
+          tdAdd.textContent = c.address;
+          tr.append(tdAdd);
+
+          // Photo
+          const tdImg = document.createElement('td');
+          const img = document.createElement('img');
+          img.src = c.photo;
+          img.width = '70';
+          img.alt = '증명사진';
+          tdImg.append(img);    // <td><img ...></td>
+          tr.append(tdImg);
+
+          frag.append(tr);
+        }
+
+        tbody.append(frag);
+      }
       
+      // console.log(window);
+      const getContactList = (no = 1, size = 10) => {
+        // GET => fetch(url)
+        fetch(`${baseURL}/contacts?pageno=${no}&pagesize=${size}`)
+          .then((resp) => {
+            // console.log(resp);
+            return resp.json();      // Javascript 객체로 변환
+          })
+          .then((data) => {
+            // console.log(data);
+            renderContact(data);
+          })
+          .catch((err) => {
+            console.error(err);
+          })
+      }
+
+      getContactList(1, 5)
+
     </script>
   </body>
 </html>

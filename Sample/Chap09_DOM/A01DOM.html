@@ -26,6 +26,45 @@
       3 => Text
       8 => 주석
     */
+
+    // 자바스크립트에서는 HTML을 구성하는 모든 요소를 node라 한다 (텍스트, 개행문자, 태그, 속성...)
+    console.log(document.childNodes);     // 모든 노드를 출력
+    console.log(document.children);       // HTML 요소만 출력
+    console.log('');
+
+    const one = document.getElementById('one');
+    console.log(one.childNodes);     // 모든 노드를 출력
+    console.log(one.children);       // HTML 요소만 출력
+    console.log('');
+
+    // 첫번째 요소
+    console.log(one.firstChild);        // 모든 노드에서 첫번째 => text (개행)
+    console.log(one.firstElementChild); // 첫번재 li
+
+    // 두번째 요소
+    console.log(one.firstElementChild.nextElementSibling.textContent);
+
+    // 세번째 요소
+    console.log(one.firstElementChild.nextElementSibling.nextElementSibling.textContent);
+    console.log('');
+
+    // 마지막 요소
+    console.log(one.lastChild);
+    console.log(one.lastElementChild.textContent);
+
+    // 두번째 요소
+    console.log(one.lastElementChild.previousElementSibling.textContent);
+    console.log('');
+
+    // 유사배열
+    console.log(one.children);
+    console.log(one.children[1].textContent);
+    console.log('');
+
+
+    // 제어시 참조
+    console.log(one.children[0].nodeName);    // 태그명. 항상 대문자로 반환
+    console.log(one.children[0].nodeType);    // 1
   </script>
 </body>
 </html>
